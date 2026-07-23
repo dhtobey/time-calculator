@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Your Week Goes — Cyber Ready Professionals</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Cyber Ready Professionals · Progressive Mastery Learning</p>
+    <h1>Where does your week <span class="accent">actually</span> go?</h1>
+    <p class="standfirst">Answer as your week really is, not as you would like it to be. Nothing is calculated while you type, and no totals appear until you submit. Being accurate here — including where it is uncomfortable — is the first professional habit this program asks of you.</p>
+  </header>
+
+  <!-- ================= FORM ================= -->
+  <div id="formView">
+
+    <section class="card">
+      <p class="step">Step 1 of 4</p>
+      <h2>A typical week</h2>
+      <p class="sub">Hours per week, not per day. Write your estimate down somewhere before you enter it — you will want to compare later. Half hours are fine.</p>
+      <div id="activities"></div>
+      <p class="sub" style="margin:18px 0 0">Do not include class attendance or studying here. Those are calculated from your course load on the next screen.</p>
+    </section>
+
+    <section class="card">
+      <p class="step">Step 2 of 4</p>
+      <h2>Course load</h2>
+      <p class="sub">Enter the credit hours you carry in a normal fall and spring semester. If you are completing this during the summer, still report your fall and spring load — the report will account for the difference.</p>
+
+      <div class="two">
+        <div class="field">
+          <label for="creditsFall">Credit hours, fall semester</label>
+          <input type="number" id="creditsFall" min="0" max="30" step="0.5" inputmode="decimal" placeholder="12">
+        </div>
+        <div class="field">
+          <label for="creditsSpring">Credit hours, spring semester</label>
+          <input type="number" id="creditsSpring" min="0" max="30" step="0.5" inputmode="decimal" placeholder="12">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="modality">How your courses are delivered</label>
+        <select id="modality">
+          <option value="" disabled selected>Choose one…</option>
+          <option value="inperson">In person</option>
+          <option value="online_sync">Online, with scheduled live sessions</option>
+          <option value="online_async">Online, fully self-paced</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="term">Which term are you in right now?</label>
+        <select id="term">
+          <option value="" disabled selected>Choose one…</option>
+          <option value="fall">Fall</option>
+          <option value="spring">Spring</option>
+          <option value="summer">Summer</option>
+          <option value="between">Between terms</option>
+        </select>
+        <span class="hint">This tells us whether the week you described above is an academic week or not. It changes how your report is read, not what it says.</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="step">Step 3 of 4</p>
+      <h2>Readiness on prerequisite concepts</h2>
+      <p class="sub">Choose the statement that describes what you can already do with the concepts your courses assume you know. Use your Readiness-to-Learn assessment or your Individual Capability Profile if you have one.</p>
+
+      <div class="field">
+        <label for="readiness">Your current level</label>
+        <select id="readiness">
+          <option value="" disabled selected>Choose one…</option>
+          <option value="novice">Novice — cannot yet recall or explain the concepts without help</option>
+          <option value="beginner">Beginner — applies the concepts correctly only in familiar, guided practice</option>
+          <option value="proficient">Proficient — identifies and corrects mistakes in concept application</option>
+          <option value="competent">Competent — successfully applied prior learning in a variety of settings</option>
+          <option value="master">Master — tutored others on concept application</option>
+        </select>
+        <span class="hint">Rating yourself higher than you are is the most expensive mistake on this page. It will not make the work smaller. It will only make the plan wrong.</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="step">Step 4 of 4</p>
+      <h2>Who is this for</h2>
+      <p class="sub">Your report is private. It is shared with your assigned advisor and with no one else unless you say otherwise below.</p>
+
+      <div class="field">
+        <label for="email">Institutional email</label>
+        <input type="email" id="email" autocomplete="email" placeholder="you@yourcollege.edu">
+        <span class="hint">Use the address you sign in with. Your report link will be sent here.</span>
+      </div>
+
+      <div class="check">
+        <input type="checkbox" id="consentCoaching">
+        <label for="consentCoaching"><strong>Required.</strong> I agree that my responses and report may be reviewed by my Cyber Ready Professionals advisor for the purpose of academic coaching.</label>
+      </div>
+      <div class="check">
+        <input type="checkbox" id="consentResearch">
+        <label for="consentResearch"><strong>Optional.</strong> I agree that my de-identified responses may be included in aggregate research on how students allocate their time. Individual responses are never published, and declining does not affect my coaching in any way.</label>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="reviewBtn" type="button">Review my answers</button>
+        <span class="msg" id="formMsg"></span>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= REVIEW ================= -->
+  <div id="reviewView" class="hidden">
+    <section class="card">
+      <p class="step">Check before you submit</p>
+      <h2>Your answers</h2>
+      <p class="sub">Read these back to yourself. Once you submit, your report is generated and this becomes the record your advisor works from. You can go back and change anything.</p>
+      <div class="echo" id="echo"></div>
+      <div class="actions">
+        <button class="btn primary" id="submitBtn" type="button">Submit and see my report</button>
+        <button class="btn" id="backBtn" type="button">Go back and edit</button>
+        <span class="msg" id="reviewMsg"></span>
+      </div>
+    </section>
+  </div>
+
+  <details>
+    <summary>Privacy and data use</summary>
+    <div class="body">
+      <p>Your institutional email identifies your submission and is used to send you your report link and to associate the submission with your advisor. It is not shared outside Cyber Ready Professionals.</p>
+      <p>If you consent to research use, your responses are included in aggregate statistics with your email and institution removed. Aggregate figures are never reported for groups smaller than twenty respondents. You may withdraw consent at any time by contacting your advisor, and your responses will be excluded from future aggregates.</p>
+      <p>Submissions are retained for the duration of your enrollment plus three years, consistent with Cyber Ready Professionals record retention practice.</p>
+    </div>
+  </details>
+</div>
+
+<script src="app-config.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+
+/* build activity inputs */
+const host = $("activities");
+ACTIVITIES.forEach(a => {
+  const row = document.createElement("div");
+  row.className = "act";
+  row.innerHTML =
+    '<label for="in_'+a.id+'">'+a.label+'<small>'+a.note+'</small></label>' +
+    '<input type="number" id="in_'+a.id+'" min="0" max="168" step="0.5" inputmode="decimal" placeholder="0">';
+  host.appendChild(row);
+});
+
+const numOrNull = el => {
+  if (el.value.trim() === "") return null;
+  const v = parseFloat(el.value);
+  return (isNaN(v) || v < 0) ? null : v;
+};
+
+function collect(){
+  const acts = {};
+  for (const a of ACTIVITIES){
+    const v = numOrNull($("in_"+a.id));
+    if (v === null) return { error: "Enter a number of hours for " + a.label.toLowerCase() + ". Enter 0 if it does not apply." };
+    acts[a.id] = v;
+  }
+  const cf = numOrNull($("creditsFall"));
+  const cs = numOrNull($("creditsSpring"));
+  if (cf === null || cs === null) return { error: "Enter credit hours for both fall and spring. Enter 0 for a semester you do not enroll." };
+  if (!$("modality").value) return { error: "Choose how your courses are delivered." };
+  if (!$("term").value)     return { error: "Choose which term you are in right now." };
+  if (!$("readiness").value)return { error: "Choose your readiness level." };
+
+  const email = $("email").value.trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { error: "Enter a valid institutional email address." };
+  if (!$("consentCoaching").checked) return { error: "Advisor review consent is required to generate a report." };
+
+  return { data: {
+    email,
+    term_at_entry: $("term").value,
+    credits_fall: cf,
+    credits_spring: cs,
+    modality: $("modality").value,
+    readiness: $("readiness").value,
+    activities: acts,
+    consent_coaching: true,
+    consent_research: $("consentResearch").checked
+  }};
+}
+
+let pending = null;
+
+$("reviewBtn").addEventListener("click", () => {
+  const r = collect();
+  $("formMsg").textContent = "";
+  if (r.error){ $("formMsg").textContent = r.error; return; }
+  pending = r.data;
+
+  const rows = [];
+  ACTIVITIES.forEach(a => rows.push([a.label, pending.activities[a.id].toFixed(1) + " h"]));
+  rows.push(["Credit hours, fall", pending.credits_fall.toFixed(1)]);
+  rows.push(["Credit hours, spring", pending.credits_spring.toFixed(1)]);
+  rows.push(["Delivery", MODALITY_LABELS[pending.modality]]);
+  rows.push(["Current term", pending.term_at_entry]);
+  rows.push(["Readiness", READINESS_LABELS[pending.readiness]]);
+  rows.push(["Email", pending.email]);
+  rows.push(["Research consent", pending.consent_research ? "Given" : "Declined"]);
+
+  $("echo").innerHTML = rows.map(r =>
+    '<div class="row"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join("");
+
+  $("formView").classList.add("hidden");
+  $("reviewView").classList.remove("hidden");
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+
+$("backBtn").addEventListener("click", () => {
+  $("reviewView").classList.add("hidden");
+  $("formView").classList.remove("hidden");
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+
+$("submitBtn").addEventListener("click", async () => {
+  if (!pending) return;
+  const btn = $("submitBtn"), msg = $("reviewMsg");
+  btn.disabled = true; msg.className = "msg"; msg.textContent = "Submitting…";
+  try{
+    const res = await api("submit", pending);
+    msg.className = "msg good"; msg.textContent = "Submitted.";
+    window.location.href = "report.html?id=" + encodeURIComponent(res.id);
+  } catch(e){
+    btn.disabled = false;
+    msg.className = "msg";
+    // Identity stops (not enrolled / not yet Discord-linked) are shown as-is;
+    // they are guidance, not failures. Everything else gets the generic prefix.
+    var m = String(e.message || "");
+    var identityStop = /enrollment|linked|linking/i.test(m);
+    msg.textContent = identityStop
+      ? m + " Your answers are still on the previous screen."
+      : "Could not submit: " + m + ". Your answers are still on the previous screen.";
+  }
+});
+})();
+</script>
+</body>
+</html>

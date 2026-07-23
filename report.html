@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Week — Report</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="wrap wide">
+
+  <header class="masthead">
+    <p class="eyebrow" id="crumb">Cyber Ready Professionals · Time and mastery report</p>
+    <h1>Your week, <span class="accent">measured</span></h1>
+    <p class="standfirst" id="standfirst">Loading your report…</p>
+  </header>
+
+  <div id="loading" class="center">Retrieving your submission…</div>
+  <div id="error" class="center hidden"></div>
+
+  <main id="report" class="hidden">
+
+    <div class="verdict" id="verdict">
+      <div class="bignum state-ok" id="totalNum">0.0<small>h</small></div>
+      <div class="txt">
+        <strong id="verdictTitle"></strong>
+        <p id="verdictBody"></p>
+      </div>
+    </div>
+
+    <section class="card">
+      <h2>What your course load requires</h2>
+      <p class="sub" id="loadSub"></p>
+      <div class="readout">
+        <div class="rowline"><span>Class and contact time</span><b id="rClass">—</b></div>
+        <div class="rowline"><span>Baseline study</span><b id="rBase">—</b></div>
+        <div class="rowline" id="rowGap"><span>Closing the mastery gap</span><b id="rGap">—</b></div>
+        <div class="rowline" id="rowOnline"><span>Learning without live support</span><b id="rOnline">—</b></div>
+        <div class="total"><span>Study time required each week</span><b id="rStudy" class="state-ok">—</b></div>
+      </div>
+      <p class="sub" style="margin:14px 0 0" id="gapNote"></p>
+    </section>
+
+    <section class="card">
+      <h2>Your week, one square per hour</h2>
+      <p class="sub">Squares fill from Monday forward. Each square is one hour you have committed.</p>
+
+      <div class="panel">
+        <div class="panelhead">
+          <div class="panelname" id="nameA">As you reported it</div>
+          <div class="panelnum state-ok" id="numA">0.0<small>h</small></div>
+        </div>
+        <div class="ruler" aria-hidden="true"><span class="pad"></span><span>12a</span><span>6a</span><span>12p</span><span>6p</span></div>
+        <div class="week" id="weekA" role="img" aria-label="Chart of the hours committed in the week as reported"></div>
+        <div class="spill hidden" id="spillA">
+          <h3>Hours that do not exist</h3>
+          <p id="spillTextA"></p>
+          <div class="spillgrid" id="spillGridA"></div>
+        </div>
+      </div>
+
+      <div class="panel hidden" id="panelB">
+        <div class="panelhead">
+          <div class="panelname">After your revision</div>
+          <div class="panelnum state-ok" id="numB">0.0<small>h</small></div>
+        </div>
+        <div class="ruler" aria-hidden="true"><span class="pad"></span><span>12a</span><span>6a</span><span>12p</span><span>6p</span></div>
+        <div class="week" id="weekB" role="img" aria-label="Chart of the hours committed in the revised week"></div>
+        <div class="spill hidden" id="spillB">
+          <h3>Hours that do not exist</h3>
+          <p id="spillTextB"></p>
+          <div class="spillgrid" id="spillGridB"></div>
+        </div>
+      </div>
+
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="card hidden" id="changeCard">
+      <h2>What changed</h2>
+      <p class="sub" id="changeSub"></p>
+      <table>
+        <thead><tr><th>Activity</th><th class="num">Before</th><th class="num">After</th><th class="num">Change</th></tr></thead>
+        <tbody id="ledger"></tbody>
+        <tfoot>
+          <tr class="grand">
+            <td>Total committed</td>
+            <td class="num" id="lA">0.0</td>
+            <td class="num" id="lB">0.0</td>
+            <td class="num" id="lD">—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- Norms: only rendered if the server sends them -->
+    <section class="card hidden" id="normCard">
+      <h2>How your week compares</h2>
+      <p class="sub">Compared with students carrying a similar course load in the same kind of term. You are shown a range, not an average — there is no number here to aim for. Ranges are set at one and two standard deviations from the norm.</p>
+      <div id="norms"></div>
+      <p class="sub" style="margin:18px 0 0" id="normFooter"></p>
+    </section>
+
+    <!-- Revision: only when the advisor has unlocked it -->
+    <section class="card hidden" id="reviseCard">
+      <h2>Revise your week</h2>
+      <p class="sub">Your advisor has opened this step. Change what you intend to change — including your credit load, if that is the honest answer. Every hour you free up comes from somewhere, and you will be asked to name it.</p>
+      <div id="reviseActs"></div>
+      <div class="two" style="margin-top:18px">
+        <div class="field">
+          <label for="rvFall">Credit hours, fall</label>
+          <input type="number" id="rvFall" min="0" max="30" step="0.5" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="rvSpring">Credit hours, spring</label>
+          <input type="number" id="rvSpring" min="0" max="30" step="0.5" inputmode="decimal">
+        </div>
+      </div>
+      <div class="field">
+        <label for="rvModality">Delivery</label>
+        <select id="rvModality">
+          <option value="inperson">In person</option>
+          <option value="online_sync">Online, with scheduled live sessions</option>
+          <option value="online_async">Online, fully self-paced</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rvReadiness">Readiness on prerequisite concepts</label>
+        <select id="rvReadiness">
+          <option value="novice">Novice — cannot yet recall or explain the concepts without help</option>
+          <option value="beginner">Beginner — applies the concepts correctly only in familiar, guided practice</option>
+          <option value="proficient">Proficient — identifies and corrects mistakes in concept application</option>
+          <option value="competent">Competent — successfully applied prior learning in a variety of settings</option>
+          <option value="master">Master — tutored others on concept application</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="reviseBtn" type="button">Submit revised week</button>
+        <span class="msg" id="reviseMsg"></span>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn" id="printBtn" type="button">Print or save as PDF</button>
+      <button class="btn" id="linkBtn" type="button">Copy report link</button>
+      <span class="msg" id="linkMsg"></span>
+    </div>
+  </main>
+
+  <details>
+    <summary>Notes for advisors</summary>
+    <div class="body">
+      <p><strong>Study time.</strong> Carnegie Unit expectation is two to three hours of independent study per credit hour per week. Bloom's mastery learning research, corroborated by Cyber Ready Professionals' studies of learners in technical disciplines at community colleges, indicates that students entering below proficiency on prerequisite concepts require the top of that range plus an additional one to two hours per credit hour to close the gap. Proficient is treated as the minimum entry standard and earns no reduction.</p>
+      <p><strong>Modality.</strong> Online delivery adds a per-credit increment reflecting the absence of real-time instructional support. This is a planning parameter, not a measured quantity. It is stored with the configuration version that produced it, so every submission can be recomputed when the parameter is revised.</p>
+      <p><strong>Ranges, not averages.</strong> Comparison ranges are drawn at one and two standard deviations. No mean is displayed. Ranges are suppressed entirely for groups smaller than twenty respondents, and only respondents who consented to research use are counted.</p>
+      <p><strong>Sequence.</strong> The entry form performs no calculation and displays no totals. The comparison ranges and the revision step stay hidden until the Advisor sets this DP's <code>mt_gate</code> cell in the Progress Tracker to "Revision Open". Both constraints are enforced on the server, which reads the gate from the Tracker — nothing about the gate lives in this page.</p>
+    </div>
+  </details>
+</div>
+
+<script src="app-config.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const ID = params.get("id");
+const HOURS = 168;
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const fmt = n => (Math.round(n*10)/10).toFixed(1);
+
+let record = null;
+const cells = {};
+
+function buildGrid(hostId, key){
+  const host = $(hostId);
+  cells[key] = [];
+  for (let d = 0; d < 7; d++){
+    const lab = document.createElement("div");
+    lab.className = "daylab"; lab.textContent = DAYS[d];
+    host.appendChild(lab);
+    for (let h = 0; h < 24; h++){
+      const c = document.createElement("div");
+      c.className = "cell";
+      host.appendChild(c);
+      cells[key].push(c);
+    }
+  }
+}
+buildGrid("weekA","A");
+buildGrid("weekB","B");
+
+function segmentsOf(r){
+  const segs = [];
+  const add = (label, hours, striped) => { if (hours > 0) segs.push({ label, hours, color: SEGMENT_COLORS[label], striped }); };
+  add("Class time", r.computed.class_h);
+  add("Study — baseline", r.computed.base_h);
+  add("Study — mastery gap", r.computed.gap_h, true);
+  add("Study — no live support", r.computed.online_h);
+  ACTIVITIES.forEach(a => segs.push({ id:a.id, label:a.label, hours:r.activities[a.id]||0, color:a.color }));
+  return segs;
+}
+
+function paintState(el, st){
+  el.classList.remove("state-ok","state-warn","state-over");
+  el.classList.add("state-" + st);
+}
+
+function drawPanel(key, r){
+  const segs = segmentsOf(r);
+  const cs = cells[key];
+  cs.forEach(c => { c.style.background = ""; c.className = "cell"; });
+  let cum = 0;
+  segs.forEach(s => {
+    const a = Math.round(cum); cum += s.hours; const b = Math.round(cum);
+    for (let i = a; i < b && i < HOURS; i++){
+      cs[i].style.background = s.color;
+      if (s.striped) cs[i].classList.add("striped");
+    }
+  });
+
+  const num = $("num" + key);
+  num.innerHTML = fmt(r.computed.total_h) + '<small>h</small>';
+  paintState(num, r.computed.state);
+
+  const spill = $("spill" + key), sg = $("spillGrid" + key);
+  sg.innerHTML = "";
+  if (r.computed.total_h > HOURS){
+    spill.classList.remove("hidden");
+    const extra = Math.max(1, Math.round(r.computed.total_h) - HOURS);
+    const rows = Math.ceil(extra / 24);
+    for (let row = 0; row < rows; row++){
+      const lab = document.createElement("div");
+      lab.className = "daylab"; lab.textContent = "—";
+      sg.appendChild(lab);
+      for (let h = 0; h < 24; h++){
+        if (row*24 + h >= extra) break;
+        const c = document.createElement("div");
+        c.className = "cell";
+        sg.appendChild(c);
+      }
+    }
+    $("spillText" + key).textContent =
+      "You have committed " + fmt(r.computed.total_h - HOURS) + " hours more than a week holds. " +
+      "These squares have nowhere to go.";
+  } else {
+    spill.classList.add("hidden");
+  }
+  return segs;
+}
+
+function renderVerdict(r, isRevised){
+  const c = r.computed;
+  const tn = $("totalNum"), v = $("verdict");
+  tn.innerHTML = fmt(c.total_h) + '<small>h</small>';
+  paintState(tn, c.state);
+  v.classList.remove("b-warn","b-over");
+  if (c.state !== "ok") v.classList.add("b-" + c.state);
+
+  const which = isRevised ? "Your revised week" : "This week";
+  if (c.state === "over"){
+    $("verdictTitle").textContent = which + " does not fit";
+    $("verdictBody").textContent = "The red squares below are hours you have committed but do not have. This is not solved by sleeping less or by promising to find the time later. Bring this report to your advisor before you decide what comes off the list.";
+  } else if (c.state === "warn"){
+    $("verdictTitle").textContent = which + " is very nearly full";
+    $("verdictBody").textContent = "You have almost no margin. One extra shift, one sick child, one hard week of material, and you are over. Build the margin now, not in week seven.";
+  } else {
+    $("verdictTitle").textContent = which + " has room";
+    $("verdictBody").textContent = "The empty squares are your buffer for the weeks when the material fights back. They are the first thing a busy term will take from you.";
+  }
+}
+
+function renderBreakdown(r){
+  const c = r.computed;
+  $("rClass").textContent  = fmt(c.class_h) + " h";
+  $("rBase").textContent   = fmt(c.base_h) + " h";
+  $("rGap").textContent    = fmt(c.gap_h) + " h";
+  $("rOnline").textContent = fmt(c.online_h) + " h";
+  $("rowGap").style.opacity    = c.gap_h    ? 1 : .4;
+  $("rowOnline").style.opacity = c.online_h ? 1 : .4;
+  $("rStudy").textContent = fmt(c.study_h) + " h";
+  paintState($("rStudy"), c.state);
+
+  $("loadSub").textContent =
+    "Averaging " + fmt(c.credits_avg) + " credit hours across fall and spring, delivered " +
+    MODALITY_LABELS[r.modality].toLowerCase() + ", entering at " + READINESS_LABELS[r.readiness] + ".";
+
+  if (c.gap_h > 0){
+    $("gapNote").textContent =
+      "Because you enter below proficiency on the prerequisite concepts, " + fmt(c.gap_h) +
+      " of those hours are not learning the new material. They are closing the gap in what the course assumes you already know. " +
+      "That work is real, it is normal, and it disappears once the gap closes.";
+  } else if (r.term_at_entry === "summer" || r.term_at_entry === "between"){
+    $("gapNote").textContent = "";
+  } else {
+    $("gapNote").textContent = "";
+  }
+
+  if (r.term_at_entry === "summer" || r.term_at_entry === "between"){
+    $("standfirst").textContent =
+      "You described a week outside the fall and spring terms. The study hours below are what your normal course load will demand. " +
+      "The difference between this week and that one is the conversation to have with your advisor.";
+  } else {
+    $("standfirst").textContent =
+      "Nothing here was calculated while you typed. This is what your answers add up to.";
+  }
+}
+
+function renderLegend(segs){
+  const lg = $("legend");
+  lg.innerHTML = "";
+  segs.forEach(s => {
+    if (!s.hours) return;
+    const el = document.createElement("div");
+    el.innerHTML = '<span class="swatch'+(s.striped?" striped":"")+'" style="background:'+s.color+'"></span>'+s.label;
+    lg.appendChild(el);
+  });
+}
+
+function renderChange(a, b){
+  $("panelB").classList.remove("hidden");
+  $("changeCard").classList.remove("hidden");
+  const sa = segmentsOf(a), sb = segmentsOf(b);
+  const map = new Map(), order = [];
+  const add = (segs, side) => segs.forEach(s => {
+    if (!map.has(s.label)){ map.set(s.label, { label:s.label, color:s.color, striped:s.striped, a:0, b:0 }); order.push(s.label); }
+    map.get(s.label)[side] = s.hours;
+  });
+  add(sa,"a"); add(sb,"b");
+
+  const led = $("ledger"); led.innerHTML = "";
+  order.forEach(k => {
+    const r = map.get(k);
+    if (!r.a && !r.b) return;
+    const d = r.b - r.a;
+    const cls = Math.abs(d) < 0.05 ? "dim" : (d > 0 ? "up" : "down");
+    const sign = d > 0.05 ? "+" : (d < -0.05 ? "−" : "");
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      '<td><span class="swatch'+(r.striped?" striped":"")+'" style="background:'+r.color+';margin-right:8px;vertical-align:-1px"></span>'+r.label+'</td>' +
+      '<td class="num'+(r.a?"":" dim")+'">'+fmt(r.a)+'</td>' +
+      '<td class="num'+(r.b?"":" dim")+'">'+fmt(r.b)+'</td>' +
+      '<td class="num '+cls+'">'+(sign ? sign + fmt(Math.abs(d)) : "—")+'</td>';
+    led.appendChild(tr);
+  });
+
+  $("lA").textContent = fmt(a.computed.total_h);
+  $("lB").textContent = fmt(b.computed.total_h);
+  const td = b.computed.total_h - a.computed.total_h;
+  const dEl = $("lD");
+  dEl.textContent = Math.abs(td) < 0.05 ? "—" : (td > 0 ? "+" : "−") + fmt(Math.abs(td));
+  dEl.className = "num " + (Math.abs(td) < 0.05 ? "dim" : (td > 0 ? "up" : "down"));
+  $("changeSub").textContent = Math.abs(td) < 0.05
+    ? "Your totals are unchanged. If the hours moved between activities, the table shows where."
+    : (td < 0
+        ? "You freed up " + fmt(Math.abs(td)) + " hours. The table shows exactly which commitments paid for them."
+        : "Your revised week commits " + fmt(td) + " more hours than the one you started from.");
+}
+
+function renderNorms(norms){
+  if (!norms) return;
+  $("normCard").classList.remove("hidden");
+  const host = $("norms");
+  host.innerHTML = "";
+
+  const labelOf = k => {
+    const a = ACTIVITIES.find(x => x.id === k);
+    if (a) return a.label;
+    if (k === "study_h") return "Study time required";
+    if (k === "total_h") return "Total hours committed";
+    return k;
+  };
+  const colorOf = k => {
+    const a = ACTIVITIES.find(x => x.id === k);
+    return a ? a.color : "#EB8037";
+  };
+
+  norms.rows.forEach(r => {
+    const el = document.createElement("div");
+    el.className = "norm";
+    if (r.band === null){
+      el.innerHTML =
+        '<div class="top"><div class="name"><span class="swatch" style="background:'+colorOf(r.field)+'"></span>'+labelOf(r.field)+'</div>' +
+        '<div class="band">Not enough responses yet</div></div>' +
+        '<div class="strip">'+'<div class="seg"></div>'.repeat(5)+'</div>';
+    } else {
+      const i = BANDS.indexOf(r.band);
+      const segs = BANDS.map((_, j) => {
+        let cls = "seg";
+        if (j === i){
+          cls += " on";
+          if (j === 0 || j === 4) cls += " edge";
+          else if (j === 1 || j === 3) cls += " near";
+        }
+        return '<div class="'+cls+'"></div>';
+      }).join("");
+      el.innerHTML =
+        '<div class="top"><div class="name"><span class="swatch" style="background:'+colorOf(r.field)+'"></span>'+labelOf(r.field)+'</div>' +
+        '<div class="band">'+r.band+'</div></div>' +
+        '<div class="strip">'+segs+'</div>';
+    }
+    host.appendChild(el);
+  });
+
+  $("normFooter").textContent =
+    "Ranges are drawn from " + norms.n + " students carrying a similar course load. " +
+    "Far Below Norm and Far Above Norm sit beyond two standard deviations; Below Norm and Above Norm sit between one and two. " +
+    "Being Within Norm is not the same as being where you need to be — the study hours above are the standard that matters.";
+}
+
+function buildReviseForm(r){
+  const host = $("reviseActs");
+  host.innerHTML = "";
+  ACTIVITIES.forEach(a => {
+    const row = document.createElement("div");
+    row.className = "act";
+    row.innerHTML =
+      '<label for="rv_'+a.id+'">'+a.label+'<small>'+a.note+'</small></label>' +
+      '<input type="number" id="rv_'+a.id+'" min="0" max="168" step="0.5" inputmode="decimal" value="'+(r.activities[a.id]||0)+'">';
+    host.appendChild(row);
+  });
+  $("rvFall").value = r.credits_fall;
+  $("rvSpring").value = r.credits_spring;
+  $("rvModality").value = r.modality;
+  $("rvReadiness").value = r.readiness;
+}
+
+/* ---------- boot ---------- */
+async function load(){
+  if (!ID){
+    $("loading").classList.add("hidden");
+    $("error").classList.remove("hidden");
+    $("error").textContent = "No report was specified. Open the link from your submission confirmation.";
+    return;
+  }
+  let d;
+  try{
+    d = await api("get", { id: ID });
+  } catch(e){
+    $("loading").classList.add("hidden");
+    $("error").classList.remove("hidden");
+    $("error").textContent = "Could not load this report: " + e.message;
+    return;
+  }
+  record = d;
+  $("loading").classList.add("hidden");
+  $("report").classList.remove("hidden");
+
+  const shown = d.revision || d.original;
+  renderVerdict(shown, !!d.revision);
+  renderBreakdown(shown);
+
+  const segsA = drawPanel("A", d.original);
+  renderLegend(segsA);
+  if (d.revision){
+    drawPanel("B", d.revision);
+    renderChange(d.original, d.revision);
+    $("nameA").textContent = "Before";
+  }
+
+  renderNorms(d.norms);
+
+  // Revision opens off the Tracker gate the Advisor sets; the server tells us.
+  if (d.revision_open){
+    $("reviseCard").classList.remove("hidden");
+    buildReviseForm(d.original);
+  }
+}
+
+/* ---------- actions ---------- */
+$("reviseBtn") && $("reviseBtn").addEventListener("click", async () => {
+  const acts = {};
+  for (const a of ACTIVITIES){
+    const v = parseFloat($("rv_"+a.id).value);
+    if (isNaN(v) || v < 0){ $("reviseMsg").textContent = "Check the value for " + a.label.toLowerCase() + "."; return; }
+    acts[a.id] = v;
+  }
+  const btn = $("reviseBtn");
+  btn.disabled = true;
+  $("reviseMsg").className = "msg"; $("reviseMsg").textContent = "Submitting…";
+  try{
+    await api("revise", {
+      id: ID,
+      credits_fall: parseFloat($("rvFall").value),
+      credits_spring: parseFloat($("rvSpring").value),
+      modality: $("rvModality").value,
+      readiness: $("rvReadiness").value,
+      activities: acts
+    });
+    location.reload();
+  } catch(e){
+    btn.disabled = false;
+    $("reviseMsg").textContent = "Could not submit: " + e.message;
+  }
+});
+
+
+$("printBtn").addEventListener("click", () => window.print());
+$("linkBtn").addEventListener("click", async () => {
+  const url = location.origin + location.pathname + "?id=" + encodeURIComponent(ID);
+  try{ await navigator.clipboard.writeText(url); }
+  catch(e){
+    const ta = document.createElement("textarea");
+    ta.value = url; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove();
+  }
+  const m = $("linkMsg");
+  m.className = "msg good"; m.textContent = "Copied";
+  setTimeout(() => m.textContent = "", 1800);
+});
+
+load();
+})();
+</script>
+</body>
+</html>
